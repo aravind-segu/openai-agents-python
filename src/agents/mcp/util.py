@@ -121,6 +121,8 @@ class MCPUtil:
         tools = []
         tool_names: set[str] = set()
         for server in servers:
+            print(server)
+            print(type(server))
             server_tools = await cls.get_function_tools(
                 server, convert_schemas_to_strict, run_context, agent
             )
@@ -144,7 +146,10 @@ class MCPUtil:
         agent: "AgentBase",
     ) -> list[Tool]:
         """Get all function tools from a single MCP server."""
-
+        print("IN GET FUNCTION TOOLS")
+        print(type(server))
+        print(server)
+        print(server.name)
         with mcp_tools_span(server=server.name) as span:
             tools = await server.list_tools(run_context, agent)
             span.span_data.result = [tool.name for tool in tools]

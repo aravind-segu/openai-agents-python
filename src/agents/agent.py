@@ -104,6 +104,7 @@ class AgentBase(Generic[TContext]):
     async def get_mcp_tools(self, run_context: RunContextWrapper[TContext]) -> list[Tool]:
         """Fetches the available tools from the MCP servers."""
         convert_schemas_to_strict = self.mcp_config.get("convert_schemas_to_strict", False)
+        print(self.mcp_servers)
         return await MCPUtil.get_all_function_tools(
             self.mcp_servers, convert_schemas_to_strict, run_context, self
         )
